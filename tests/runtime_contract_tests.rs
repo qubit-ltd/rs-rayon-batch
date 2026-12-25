@@ -384,9 +384,9 @@ fn test_blocked_workers_bound_unfinished_admission_window() {
     let completed_by_task = Arc::clone(&completed);
     let gate_by_task = Arc::clone(&gate);
     let window_by_iterator = Arc::clone(&window);
-    // The window includes tasks held by the producer before they are sent. Atomic
-    // counters coordinate the handshake, while one mutex orders every observed
-    // and completed event for the peak.
+    // The window includes tasks held by the producer before they are sent.
+    // Atomic counters coordinate the handshake, while one mutex orders every
+    // observed and completed event for the peak.
     let tasks = (0..ITEM_COUNT).map(move |_| {
         window_by_iterator
             .lock()

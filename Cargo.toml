@@ -1,13 +1,12 @@
 [package]
 name = "qubit-rayon-batch"
-version = "0.9.4"
+version = "0.9.5"
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.100.1"
 authors = ["Haixing Hu <starfish.hu@gmail.com>"]
 license = "Apache-2.0"
 repository = "https://github.com/qubit-ltd/rs-rayon-batch"
 description = "Rayon-backed batch executor implementation for Qubit Rust libraries"
-homepage = "https://github.com/qubit-ltd/rs-rayon-batch"
 documentation = "https://docs.rs/qubit-rayon-batch"
 readme = "README.md"
 keywords = ["rayon", "batch", "executor", "cpu", "concurrency"]
@@ -38,9 +37,9 @@ doctest = true
 crossbeam-channel = "^0.5"
 rayon = "^1.12"
 thiserror = "^2.0"
-qubit-function = "^0.18"
-qubit-progress = { version = "^0.9", default-features = false }
-qubit-batch = "^0.14"
+qubit-function = "^0.19"
+qubit-progress = { version = "^0.10", default-features = false }
+qubit-batch = "^0.15"
 
 [dev-dependencies]
 criterion = { version = "^0.8", default-features = false }

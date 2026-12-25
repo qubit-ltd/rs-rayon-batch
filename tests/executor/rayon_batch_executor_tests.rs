@@ -352,7 +352,8 @@ fn test_rayon_batch_executor_call_orders_sparse_outputs_after_out_of_order_compl
             1 => Ok(20),
             2 => Err("expected failure"),
             3 => {
-                // With two workers, task 1's output is collected before this task starts.
+                // With two workers, task 1's output is collected before this
+                // task starts.
                 release_sender
                     .send_timeout((), Duration::from_secs(5))
                     .expect("task 3 should release task 0");
@@ -488,7 +489,8 @@ fn test_rayon_batch_executor_orders_failures_by_task_index() {
             }
             1 => Err("fast failure"),
             2 => {
-                // Task 2 runs on the idle worker only after task 1's execute_task returns.
+                // Task 2 runs on the idle worker only after task 1's
+                // execute_task returns.
                 release_sender
                     .send_timeout((), Duration::from_secs(5))
                     .expect("task 2 should release task 0");
